@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小超辅助网_游戏辅助工具资源站_实用辅助软件下载导航</title>
+<meta name="description" content="小超辅助网是一个专注于游戏辅助工具与实用辅助软件的资源导航站，提供工具评测、使用教程、版本资讯与安全提示，帮助用户高效找到合适的辅助工具。">
+<meta name="keywords" content="小超辅助网,游戏辅助工具,辅助软件,资源导航,工具评测">
+<link rel="canonical" href="https://www.xiaochaofuzhu.example/">
+<meta property="og:title" content="小超辅助网_游戏辅助工具资源站">
+<meta property="og:description" content="专注游戏辅助工具与实用辅助软件的资源导航，提供评测、教程与版本资讯。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f5df5;
+  --brand-dark:#1c3fc4;
+  --brand-light:#e9eeff;
+  --accent:#f5a623;
+  --ink:#182135;
+  --ink-2:#3d4a63;
+  --muted:#6b778e;
+  --line:#dfe4f0;
+  --bg:#f6f8fe;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(24,33,53,.08);
+  --shadow-hover:0 14px 34px rgba(47,93,245,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none;transition:color .2s}
+a:hover{color:var(--brand-dark)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+ul{list-style:none}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--ink);letter-spacing:.5px}
+.logo:hover{color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#7b9bff);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+  box-shadow:0 6px 14px rgba(47,93,245,.35);
+}
+.nav-links{display:flex;align-items:center;gap:.35rem}
+.nav-links a{
+  color:var(--ink-2);font-weight:600;padding:.45rem .8rem;border-radius:9px;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-light);color:var(--brand-dark)}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.92rem;
+  padding:.62rem 1.15rem;border-radius:10px;transition:transform .18s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,93,245,.3)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,93,245,.36)}
+.btn-ghost{background:var(--brand-light);color:var(--brand-dark)}
+.btn-ghost:hover{background:#dbe4ff}
+.menu-toggle{
+  display:none;background:var(--brand-light);border:none;color:var(--brand-dark);
+  font-size:1.3rem;width:42px;height:42px;border-radius:10px;cursor:pointer;line-height:1;
+}
+.nav-search{position:relative;display:flex;align-items:center}
+.nav-search input{
+  font-family:inherit;font-size:.9rem;padding:.55rem .9rem .55rem 2.1rem;
+  border:1px solid var(--line);border-radius:10px;width:190px;background:#fff;color:var(--ink);
+  transition:border .2s,box-shadow .2s,width .25s;
+}
+.nav-search input:focus{width:230px;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,93,245,.14);outline:none}
+.nav-search .ico{position:absolute;left:.7rem;color:var(--muted);font-size:.9rem;pointer-events:none}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#16214a 0%,#243a8f 45%,#3c63e8 100%);
+  color:#fff;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -45% auto;width:52vw;height:52vw;max-width:620px;max-height:620px;
+  background:radial-gradient(circle,rgba(245,166,35,.28),transparent 68%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.8rem,1.1rem + 2.4vw,2.9rem);line-height:1.3;letter-spacing:.5px;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:#ffd479}
+.hero p{color:#d5ddff;font-size:clamp(.98rem,.9rem + .3vw,1.1rem);max-width:36em;margin-bottom:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:1.8rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero-tags span{
+  font-size:.82rem;padding:.35rem .8rem;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#e7ecff;
+}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:20px;padding:1.5rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1.05rem;margin-bottom:1rem;color:#fff;font-weight:700}
+.hero-stat{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.hero-stat div{background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem}
+.hero-stat strong{display:block;font-size:1.5rem;color:#ffd479;line-height:1.2}
+.hero-stat small{font-size:.78rem;color:#d5ddff}
+.hero-card p{font-size:.85rem;color:#cfd8ff;margin:0}
+
+/* ===== Section 通用 ===== */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.section-head{max-width:44em;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.4rem,1.05rem + 1.2vw,2rem);margin-bottom:.6rem;position:relative;padding-left:.85rem}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;width:5px;height:1em;border-radius:3px;
+  background:linear-gradient(180deg,var(--brand),var(--accent));
+}
+.section-head p{color:var(--muted);font-size:.98rem}
+.eyebrow{
+  display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:1.5px;
+  color:var(--brand-dark);background:var(--brand-light);padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+
+/* ===== 工具卡片网格 ===== */
+.tool-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.chip{
+  font-family:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,93,245,.28)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
+.tool-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.tool-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c3d0ff}
+.tool-card.hide{display:none}
+.tool-thumb{aspect-ratio:16/9;overflow:hidden;background:var(--brand-light)}
+.tool-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tool-card:hover .tool-thumb img{transform:scale(1.05)}
+.tool-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.tool-body h3{font-size:1.08rem;line-height:1.4}
+.tool-body h3 a{color:var(--ink)}
+.tool-body h3 a:hover{color:var(--brand)}
+.tool-body p{font-size:.9rem;color:var(--muted);flex:1}
+.tool-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:var(--muted)}
+.badge{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:6px;background:var(--brand-light);color:var(--brand-dark)}
+.badge.warm{background:#fff3e0;color:#a26600}
+
+/* ===== 点赞 / 收藏 ===== */
+.tool-foot{display:flex;align-items:center;gap:.7rem;margin-top:.5rem}
+.act-btn{
+  font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.32rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.36rem .75rem;border-radius:9px;transition:all .2s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:#f4f7ff}
+.act-btn.liked{background:#fff0f0;border-color:#ffb3b3;color:#d93636}
+.act-btn.saved{background:#fff8e6;border-color:#ffd479;color:#a26600}
+.act-btn .num{font-variant-numeric:tabular-nums}
+
+/* ===== 功能介绍 ===== */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem 1.4rem;transition:transform .22s,box-shadow .22s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature .ico-circle{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.3rem;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--brand-light),#dbe4ff);color:var(--brand-dark);
+}
+.feature h3{font-size:1.05rem;margin-bottom:.45rem}
+.feature p{font-size:.9rem;color:var(--muted)}
+
+/* ===== 教程 / 资讯 ===== */
+.news-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
+.news-list{display:grid;gap:1rem}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+.news-item:hover{box-shadow:var(--shadow);border-color:#c3d0ff;transform:translateX(3px)}
+.news-item .date{font-size:.78rem;color:var(--brand);font-weight:700;letter-spacing:.5px}
+.news-item h3{font-size:1.02rem;margin:.35rem 0 .4rem}
+.news-item h3 a{color:var(--ink)}
+.news-item h3 a:hover{color:var(--brand)}
+.news-item p{font-size:.88rem;color:var(--muted)}
+.side-box{
+  background:linear-gradient(160deg,#1d2a5e,#2f4bb0);color:#fff;
+  border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);margin-bottom:1.4rem;
+}
+.side-box h3{font-size:1.08rem;margin-bottom:.7rem;color:#ffd479}
+.side-box p{font-size:.88rem;color:#d5ddff;margin-bottom:1rem}
+.side-box a.mini{color:#fff;text-decoration:underline;font-weight:700;font-size:.88rem}
+.side-tags{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.side-tags h3{font-size:1rem;margin-bottom:.9rem}
+.tag-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-list button{
+  font-family:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--line);
+  background:#f8faff;color:var(--ink-2);padding:.3rem .75rem;border-radius:999px;transition:all .2s;
+}
+.tag-list button:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.tag-list button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ===== FAQ ===== */
+.faq{max-width:52em;margin-inline:auto}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.85rem;overflow:hidden;transition:border-color .2s,box-shadow .2s;
+}
+.faq-item.open{border-color:#c3d0ff;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;font-family:inherit;font-size:1rem;font-weight:700;
+  background:none;border:none;cursor:pointer;color:var(--ink);
+  padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .arrow{color:var(--brand);font-size:1.15rem;transition:transform .25s;flex:none}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.3rem 1.2rem;font-size:.92rem;color:var(--muted)}
+
+/* ===== 投稿 / CTA ===== */
+.cta-band{
+  background:linear-gradient(120deg,#1c3fc4,#3c63e8 60%,#5b7cf0);
+  border-radius:24px;color:#fff;padding:clamp(2rem,4vw,3.2rem);
+  display:grid;grid-template-columns:1.4fr auto;gap:2rem;align-items:center;
+}
+.cta-band h2{font-size:clamp(1.3rem,1rem + 1.1vw,1.9rem);margin-bottom:.6rem}
+.cta-band p{color:#dfe6ff;font-size:.95rem;max-width:34em}
+
+/* ===== Footer ===== */
+.site-footer{background:#111a33;color:#aeb9d4;padding:clamp(2.4rem,4vw,3.6rem) 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.2rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+.site-footer p{font-size:.87rem;line-height:1.9}
+.site-footer li{margin-bottom:.5rem}
+.site-footer a{color:#aeb9d4;font-size:.87rem}
+.site-footer a:hover{color:#ffd479}
+.footer-bottom{border-top:1px solid #24304f;padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;font-size:.82rem}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#111a33;color:#fff;padding:.75rem 1.4rem;border-radius:10px;
+  font-size:.9rem;font-weight:600;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.3);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1.2);pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ===== 回到顶部 ===== */
+.to-top{
+  position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.2rem;display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(47,93,245,.4);z-index:90;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:all .3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* ===== Modal ===== */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(17,26,51,.55);z-index:150;
+  display:grid;place-items:center;padding:1.2rem;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.modal-mask.show{opacity:1;visibility:visible}
+.modal{
+  background:#fff;border-radius:18px;width:min(520px,100%);padding:1.8rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateY(16px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{font-size:1.15rem;margin-bottom:.6rem}
+.modal p{font-size:.9rem;color:var(--muted);margin-bottom:1.2rem}
+.modal .field{margin-bottom:1rem}
+.modal label{display:block;font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+.modal input,.modal textarea{
+  width:100%;font-family:inherit;font-size:.92rem;padding:.65rem .85rem;
+  border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fafbff;
+}
+.modal textarea{resize:vertical;min-height:90px}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,93,245,.14)}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .news-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:stretch;padding:.6rem 4vw 1rem;gap:.2rem;
+    border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(24,33,53,.09);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .menu-toggle{display:block}
+  .nav-search{display:none}
+  .hero-stat{grid-template-columns:1fr 1fr}
+  .tool-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+}
+@media (max-width:420px){
+  .hero-cta .btn{width:100%}
+  .hero-stat{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="小超辅助网首页">
+      <span class="logo-mark" aria-hidden="true">小</span>
+      小超辅助网
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tools">工具库</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#news">资讯教程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">投稿合作</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <input type="search" id="navSearch" placeholder="搜索工具关键词" aria-label="搜索辅助工具">
+      </div>
+      <button class="btn btn-primary" id="openSubmit">投稿入口</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#ffd479">资源导航 · 持续更新</span>
+        <h1>小超辅助网，<em>游戏辅助工具</em>与实用辅助软件的一站式导航</h1>
+        <p>小超辅助网面向追求效率的玩家与普通用户，整理游戏辅助工具、系统优化与办公提效类辅助软件。我们坚持人工核实资源来源、标注版本与适配环境，让每一次下载与使用都有据可循。</p>
+        <div class="hero-cta">
+          <a href="#tools" class="btn btn-primary">浏览工具库</a>
+          <a href="#faq" class="btn btn-ghost" style="background:rgba(255,255,255,.15);color:#fff">查看使用指南</a>
+        </div>
+        <div class="hero-tags" aria-label="热门方向">
+          <span>游戏辅助</span>
+          <span>效率工具</span>
+          <span>版本追踪</span>
+          <span>安全提示</span>
+          <span>使用教程</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="平台数据概览">
+        <h2>平台数据一览</h2>
+        <div class="hero-stat">
+          <div><strong>320+</strong><small>收录工具条目</small></div>
+          <div><strong>86</strong><small>原创使用教程</small></div>
+          <div><strong>19</strong><small>工具细分分类</small></div>
+          <div><strong>每日</strong><small>版本更新追踪</small></div>
+        </div>
+        <p>所有条目均经过基础信息核对，包含适配系统、更新日期与注意事项，帮助你在挑选辅助工具时少走弯路。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 工具库 -->
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">工具库</span>
+        <h2>精选辅助工具与资源推荐</h2>
+        <p>以下是近期访问量较高、用户反馈较积极的辅助工具条目。点击筛选标签可快速定位方向，使用搜索框可实时过滤当前列表。</p>
+      </div>
+
+      <div class="tool-bar" id="filterBar" role="group" aria-label="工具分类筛选">
+        <button class="chip active" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="game" aria-pressed="false">游戏辅助</button>
+        <button class="chip" data-cat="system" aria-pressed="false">系统优化</button>
+        <button class="chip" data-cat="office" aria-pressed="false">办公提效</button>
+        <button class="chip" data-cat="media" aria-pressed="false">影音工具</button>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+
+        <article class="tool-card" data-cat="game" data-name="帧率助手 游戏帧数优化">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=70" alt="游戏画面与帧率监测辅助工具界面示意" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge">游戏辅助</span><span>更新于 2026-11-28</span></div>
+            <h3><a href="#tools">帧率助手 · 游戏画面优化工具</a></h3>
+            <p>面向中低配设备的游戏画面调优辅助，可查看实时帧率、温度与显存占用，并给出画质参数建议，适配主流竞技类游戏。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="128" aria-pressed="false">👍 点赞 <span class="num">128</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/fps">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="game" data-name="键位映射 操作辅助">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70" alt="游戏手柄与键位映射辅助设置场景" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge">游戏辅助</span><span>更新于 2026-11-22</span></div>
+            <h3><a href="#tools">键位映射 · 自定义操作方案</a></h3>
+            <p>支持多套键位方案保存与切换的操作辅助工具，方便在模拟器与不同游戏之间快速迁移习惯设置，附详细配置说明。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="94" aria-pressed="false">👍 点赞 <span class="num">94</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/keys">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="system" data-name="系统清理 启动项管理">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="电脑硬件与系统优化辅助软件示意" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge">系统优化</span><span>更新于 2026-11-30</span></div>
+            <h3><a href="#tools">轻启动 · 系统启动项管理</a></h3>
+            <p>帮助识别开机自启项与后台常驻进程，按影响程度排序展示，适合希望缩短开机时间、减少资源占用的普通用户。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="211" aria-pressed="false">👍 点赞 <span class="num">211</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/boot">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="office" data-name="批量重命名 文件整理">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="办公场景中的文件整理与批量处理辅助工具" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge warm">办公提效</span><span>更新于 2026-11-18</span></div>
+            <h3><a href="#tools">批量重命名 · 文件整理助手</a></h3>
+            <p>支持规则化批量重命名、扩展名统一与文件夹分拣，适用于素材整理、项目归档等高频办公场景，操作步骤可回退。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="76" aria-pressed="false">👍 点赞 <span class="num">76</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/rename">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="media" data-name="音轨提取 视频转码">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="影音处理辅助工具中的视频转码与音轨提取界面" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge">影音工具</span><span>更新于 2026-11-12</span></div>
+            <h3><a href="#tools">音轨提取 · 轻量视频转码</a></h3>
+            <p>面向内容创作者的影音辅助工具，支持常见格式互转、音轨分离与画面截取，参数预设直观，适合快速二次剪辑准备。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="63" aria-pressed="false">👍 点赞 <span class="num">63</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/audio">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card" data-cat="office" data-name="剪贴板历史 效率记录">
+          <div class="tool-thumb">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="办公桌面上的效率辅助工具与剪贴板记录场景" loading="lazy" width="800" height="450">
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="badge warm">办公提效</span><span>更新于 2026-11-06</span></div>
+            <h3><a href="#tools">剪贴板历史 · 效率记录器</a></h3>
+            <p>记录近期复制内容并支持关键字检索，可将常用文本设为快捷片段，适合文案、客服与开发调试等重复输入场景。</p>
+            <div class="tool-foot">
+              <button class="act-btn like-btn" data-count="147" aria-pressed="false">👍 点赞 <span class="num">147</span></button>
+              <button class="act-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="act-btn copy-btn" data-link="https://www.xiaochaofuzhu.example/tools/clip">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p id="searchHint" style="margin-top:1.4rem;font-size:.88rem;color:var(--muted)" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 平台特色 -->
+  <section id="features" style="background:#fff">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">平台特色</span>
+        <h2>为什么选择小超辅助网</h2>
+        <p>辅助工具的价值不只在于功能，更在于信息来源清晰、使用边界明确。我们从收录、核对到更新，建立了一套可持续的整理流程。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">🧭</div>
+          <h3>来源清晰可追溯</h3>
+          <p>每个工具条目记录来源渠道、版本号与更新时间。对于来源不明或长期未更新的资源，我们会在条目中标注提示，避免误用。</p>
+        </div>
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">🛡️</div>
+          <h3>使用边界提示</h3>
+          <p>游戏辅助工具涉及游戏规则与账号安全，我们会在相关条目标注适用范围与风险提示，倡导合规使用，尊重游戏公平环境。</p>
+        </div>
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">🔄</div>
+          <h3>版本持续追踪</h3>
+          <p>热门工具版本迭代较快，编辑团队按周巡检失效链接与旧版本说明，尽量保证页面信息与当前可用版本保持一致。</p>
+        </div>
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">📘</div>
+          <h3>图文使用教程</h3>
+          <p>配套原创教程覆盖安装、配置、常见报错处理等环节，尽量用截图与分步说明降低上手门槛，减少重复提问。</p>
+        </div>
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">🧩</div>
+          <h3>分类检索便捷</h3>
+          <p>按游戏辅助、系统优化、办公提效、影音工具四大方向归类，支持标签筛选与实时搜索，快速缩小选择范围。</p>
+        </div>
+        <div class="feature">
+          <div class="ico-circle" aria-hidden="true">💬</div>
+          <h3>用户反馈闭环</h3>
+          <p>每张卡片提供点赞、收藏与分享入口，用户反馈会汇总到编辑后台，作为后续更新排序与内容补充的重要参考。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯教程 -->
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">资讯与教程</span>
+        <h2>辅助工具使用资讯与实操解析</h2>
+        <p>了解辅助工具的更新节奏、配置思路和常见问题处理方式，让工具真正服务于日常使用需求。</p>
+      </div>
+      <div class="news-wrap">
+        <div class="news-list">
+          <article class="news-item">
+            <span class="date">2026-12-02</span>
+            <h3><a href="#news">辅助工具安装前的三项环境检查</a></h3>
+            <p>系统版本、运行库与权限设置是影响辅助工具能否正常运行的关键因素。本文整理了一份通用检查清单，帮助你在安装前排除大部分兼容性问题，减少反复卸载重装的困扰。</p>
+          </article>
+          <article class="news-item">
+            <span class="date">2026-11-27</span>
+            <h3><a href="#news">游戏辅助工具的适用范围如何判断</a></h3>
+            <p>不同游戏对第三方工具的容忍度差异较大。建议优先查看游戏官方公告与用户协议，明确哪些属于画面调优、哪些可能触及规则红线，避免因误用影响账号。</p>
+          </article>
+          <article class="news-item">
+            <span class="date">2026-11-20</span>
+            <h3><a href="#news">办公提效类辅助软件的选型思路</a></h3>
+            <p>办公辅助工具并非越多越好。本文从使用频率、学习成本和数据安全三个维度出发，给出一套简单可行的选型方法，帮助你把工具数量控制在合理范围。</p>
+          </article>
+          <article class="news-item">
+            <span class="date">2026-11-14</span>
+            <h3><a href="#news">版本更新后配置丢失的常见原因</a></h3>
+            <p>工具升级时配置文件路径变化、权限变更都可能导致原有设置失效。掌握备份与迁移的基本方法，可以让更新过程更平滑，减少重复配置的时间成本。</p>
+          </article>
+        </div>
+        <aside>
+          <div class="side-box">
+            <h3>本周更新提示</h3>
+            <p>帧率助手与轻启动两款工具在近期发布版本更新，主要涉及兼容性修复与界面调整。建议使用旧版本的用户按教程完成平滑升级。</p>
+            <a class="mini" href="#tools">前往工具库查看 →</a>
+          </div>
+          <div class="side-tags">
+            <h3>热门标签</h3>
+            <div class="tag-list" id="tagList">
+              <button type="button">帧率监测</button>
+              <button type="button">键位配置</button>
+              <button type="button">启动项</button>
+              <button type="button">批量处理</button>
+              <button type="button">格式转换</button>
+              <button type="button">效率记录</button>
+              <button type="button">版本追踪</button>
+              <button type="button">安全提示</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff">
+    <div class="container">
+      <div class="section-head" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于小超辅助网的常见疑问</h2>
+        <p style="margin-inline:auto">整理用户咨询频率较高的问题，帮助你更快了解平台定位与使用方式。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小超辅助网提供直接下载吗？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>本站以资源导航与信息整理为主，条目中会标注官方来源或发布渠道，便于用户前往对应页面获取。我们不对第三方资源的安全性做绝对保证，建议下载前自行进行病毒扫描并核对文件信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断一个辅助工具是否适合自己？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以先从使用场景出发：是提升工作效率、优化系统性能，还是改善游戏画面表现。明确需求后，再结合条目中的适配系统、功能说明和注意事项综合判断，避免盲目安装大量功能重叠的工具。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">游戏辅助工具使用需要注意什么？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>请务必先阅读对应游戏的用户协议与官方公告，明确规则边界。任何可能影响游戏公平性的功能都存在账号风险，本站倡导在合规范围内使用工具，仅将其用于画面优化、操作习惯调整等合理用途。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">工具条目多久更新一次？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>编辑团队按周巡检热门条目的链接有效性与版本信息，遇到重大更新会同步调整说明与教程。若你发现条目信息滞后，可通过投稿入口反馈，我们会安排复核。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以向平台推荐工具或投稿教程吗？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。我们欢迎原创教程与工具推荐，请在投稿入口填写工具名称、方向分类与简要说明。内容通过初步核查后会进入编辑流程，优质投稿会在页面中署名展示。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿 CTA -->
+  <section id="join">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>把你的辅助工具使用经验分享出来</h2>
+          <p>如果你熟悉某类辅助工具的配置技巧，或发现了值得收录的新资源，欢迎通过投稿入口提交。我们重视真实、可复现的使用经验，也会认真对待每一条纠错反馈。</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="openSubmit2" style="background:#fff;color:var(--brand-dark);box-shadow:none">立即投稿</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>小超辅助网</h4>
+        <p>专注游戏辅助工具与实用辅助软件的资源导航平台，提供条目整理、版本追踪、使用教程与风险提示，帮助用户更高效地找到合适的工具。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#tools">工具库</a></li>
+          <li><a href="#features">平台特色</a></li>
+          <li><a href="#news">资讯教程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门方向</h4>
+        <ul>
+          <li><a href="#tools">游戏辅助工具</a></li>
+          <li><a href="#tools">系统优化软件</a></li>
+          <li><a href="#tools">办公提效助手</a></li>
+          <li><a href="#tools">影音处理工具</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用须知</h4>
+        <ul>
+          <li><a href="#faq">安全使用提示</a></li>
+          <li><a href="#faq">版本更新说明</a></li>
+          <li><a href="#join">投稿与纠错</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小超辅助网 · 资源导航与信息整理</span>
+      <span>请遵守相关平台规则与用户协议，合理使用辅助工具</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">投稿 / 推荐工具</h3>
+    <p>填写基本信息，编辑团队会在核查后与你联系。请确保内容真实、描述清晰。</p>
+    <form id="submitForm">
+      <div class="field">
+        <label for="subName">工具名称</label>
+        <input type="text" id="subName" name="name" placeholder="例如：帧率助手" required>
+      </div>
+      <div class="field">
+        <label for="subDesc">简要说明</label>
+        <textarea id="subDesc" name="desc" placeholder="功能方向、适用场景或你的使用经验" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="closeSubmit">取消</button>
+        <button type="submit" class="btn btn-primary">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- Toast ----------
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  // ---------- 移动端导航折叠 ----------
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  // ---------- 工具筛选与搜索 ----------
+  var toolGrid = document.getElementById('toolGrid');
+  var cards = Array.prototype.slice.call(toolGrid.querySelectorAll('.tool-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var navSearch = document.getElementById('navSearch');
+  var searchHint = document.getElementById('searchHint');
+  var activeCat = 'all';
+  var keyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+      var name = (card.dataset.name || '') + ' ' + card.textContent;
+      var kwOk = !keyword || name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1;
+      var show = catOk && kwOk;
+      card.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    if(keyword){
+      searchHint.textContent = visible > 0
+        ? '已为你筛选出 ' + visible + ' 个与「' + keyword + '」相关的工具条目。'
+        : '没有找到与「' + keyword + '」匹配的条目，试试更简短的关键词。';
+    } else {
+      searchHint.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  if(navSearch){
+    navSearch.addEventListener('input', function(){
+      keyword = navSearch.value.trim();
+      applyFilter();
+    });
+  }
+
+  // ---------- 点赞 ----------
+  toolGrid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.num');
+      var base = parseInt(likeBtn.dataset.count, 10);
+      var liked = likeBtn.classList.toggle('liked');
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+      return;
+    }
+
+    // ---------- 收藏 ----------
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏该工具条目' : '已取消收藏');
+      return;
+    }
+
+    // ---------- 复制链接 ----------
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var link = copyBtn.dataset.link;
+      function done(){ showToast('链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          fallbackCopy(link); done();
+        });
+      } else {
+        fallbackCopy(link); done();
+      }
+      return;
+    }
+
+    // ---------- 标签筛选 ----------
+    var tagBtn = e.target.closest('#tagList button');
+    if(tagBtn){
+      var on = tagBtn.classList.toggle('on');
+      showToast(on ? '已按「' + tagBtn.textContent + '」标签关注相关内容' : '已取消该标签关注');
+    }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta);
+  }
+
+  // ---------- FAQ 折叠 ----------
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+        q.setAttribute('aria-expanded','false');
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // ---------- 投稿弹窗 ----------
+  var modal = document.getElementById('submitModal');
+  var form = document.getElementById('submitForm');
+  function openModal(){
+    modal.classList.add('show');
+    setTimeout(function(){ document.getElementById('subName').focus(); }, 200);
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+  }
+  document.getElementById('openSubmit').addEventListener('click', openModal);
+  document.getElementById('openSubmit2').addEventListener('click', openModal);
+  document.getElementById('closeSubmit').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    if(e.key === 'Escape'){ { var nl = navLinks.classList.contains('open'); if(nl){ navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); menuToggle.textContent='☰'; } } }
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('subName').value.trim();
+    if(!name){ return; }
+    closeModal();
+    form.reset();
+    showToast('投稿已提交，感谢你的分享');
+  });
+
+  // ---------- 回到顶部 ----------
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "小超辅助网",
+      "url": "https://www.xiaochaofuzhu.example/",
+      "description": "小超辅助网是专注游戏辅助工具与实用辅助软件的资源导航平台，提供工具评测、使用教程、版本资讯与安全提示。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.xiaochaofuzhu.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "小超辅助网",
+      "url": "https://www.xiaochaofuzhu.example/",
+      "description": "辅助工具资源导航与信息整理平台，覆盖游戏辅助、系统优化、办公提效与影音工具方向。",
+      "foundingDate": "2021"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
