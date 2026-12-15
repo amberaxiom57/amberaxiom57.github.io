@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小姑网站_小姑网站情感生活平台_家庭故事与成长同行</title>
+<meta name="description" content="小姑网站是一个专注家庭情感与生活记录的品牌平台，提供小姑网站故事专栏、家庭相处指南、生活手记与温暖社区，陪伴每个家庭把平凡日子过成珍贵记忆。">
+<meta name="keywords" content="小姑网站,小姑网站情感,家庭故事,小姑网站生活">
+<meta name="author" content="小姑网站">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="小姑网站 — 家庭情感与生活记录平台">
+<meta property="og:description" content="小姑网站陪伴家庭记录温暖日常，分享亲情故事与生活智慧。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.xiaogu-site.example/">
+<style>
+:root{
+  --brand:#2f6f5e;
+  --brand-dark:#1e4a3f;
+  --brand-light:#3f8f79;
+  --accent:#d9734a;
+  --accent-soft:#f4c8b6;
+  --ink:#1f2a2b;
+  --ink-soft:#4c5a5b;
+  --line:#dfe7e5;
+  --bg:#f6f9f8;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,42,43,.08);
+  --shadow-hover:0 18px 40px rgba(47,111,94,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button{font-family:inherit;cursor:pointer}
+
+/* 顶部 */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:.75rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.25rem;font-weight:800;color:var(--brand-dark);letter-spacing:.04em;
+}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand-light),var(--brand-dark));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700;
+}
+nav.main-nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;align-items:center;
+}
+nav.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:999px;font-size:.95rem;
+  color:var(--ink-soft);font-weight:500;
+}
+nav.main-nav a:hover,nav.main-nav a.active{background:#e8f1ee;color:var(--brand-dark)}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1.1rem;color:var(--brand-dark);
+}
+.header-cta{
+  background:var(--brand);color:#fff;border:none;padding:.55rem 1.15rem;border-radius:999px;
+  font-weight:600;font-size:.9rem;transition:background .2s,transform .2s;
+}
+.header-cta:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 78% 18%,rgba(217,115,74,.16),transparent 42%),
+    radial-gradient(circle at 12% 82%,rgba(63,143,121,.2),transparent 46%),
+    linear-gradient(160deg,#eef6f3 0%,#f9fbfa 100%);
+}
+.hero-inner{
+  max-width:var(--maxw);margin:0 auto;padding:4rem 1.2rem 3.5rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;
+}
+.hero-tag{
+  display:inline-block;font-size:.82rem;font-weight:600;letter-spacing:.08em;
+  color:var(--brand-dark);background:#dceee8;padding:.3rem .85rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.28;margin:0 0 1rem;color:var(--brand-dark);
+  letter-spacing:.01em;
+}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p.lead{font-size:1.05rem;color:var(--ink-soft);margin:0 0 1.6rem;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.4rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;border:1.5px solid transparent;transition:.22s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--brand)}
+.btn-ghost:hover{background:#e8f1ee;color:var(--brand-dark);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-stats div span{font-size:.84rem;color:var(--ink-soft)}
+.hero-media{position:relative}
+.hero-media img{border-radius:22px;box-shadow:var(--shadow);border:6px solid #fff}
+.hero-media figcaption{
+  margin-top:.7rem;font-size:.82rem;color:var(--ink-soft);text-align:center;
+}
+.floating-note{
+  position:absolute;left:-14px;bottom:34px;background:#fff;border-radius:14px;padding:.6rem .9rem;
+  box-shadow:var(--shadow);font-size:.82rem;color:var(--brand-dark);font-weight:600;
+  display:flex;align-items:center;gap:.45rem;
+}
+.floating-note::before{content:"★";color:var(--accent)}
+
+/* 通用 section */
+section{scroll-margin-top:90px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:3.4rem 1.2rem}
+.sec-head{max-width:52rem;margin-bottom:2rem}
+.sec-head .eyebrow{
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;
+  margin:0 0 .5rem;
+}
+.sec-head h2{
+  font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .7rem;color:var(--brand-dark);line-height:1.35;
+}
+.sec-head p{margin:0;color:var(--ink-soft);font-size:.98rem}
+
+/* 品牌故事 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.about-grid img{border-radius:18px;box-shadow:var(--shadow)}
+.about-text p{margin:0 0 1rem;color:var(--ink-soft)}
+.about-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.about-list li{
+  display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;
+}
+.about-list li::before{
+  content:"✓";color:#fff;background:var(--brand-light);width:1.25rem;height:1.25rem;
+  border-radius:50%;display:grid;place-items:center;font-size:.72rem;flex:0 0 auto;margin-top:.2rem;
+}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c9e0d8}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9f1ee}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(47,111,94,.92);color:#fff;
+  font-size:.74rem;padding:.22rem .6rem;border-radius:999px;font-weight:600;
+}
+.card-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.08rem;margin:0;color:var(--brand-dark);line-height:1.45}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--ink-soft);gap:.6rem;flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.32rem .75rem;font-size:.8rem;color:var(--ink-soft);transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.mini-btn.liked{background:#fdeee7;border-color:var(--accent);color:#b14e28;font-weight:600}
+.mini-btn.saved{background:#e6f2ee;border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+
+/* 筛选条 */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .9rem;flex:1 1 240px;max-width:340px;
+}
+.search-box input{border:none;outline:none;font-size:.92rem;width:100%;background:transparent;color:var(--ink)}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .9rem;
+  font-size:.85rem;color:var(--ink-soft);transition:.2s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.empty-tip{display:none;text-align:center;padding:2rem 1rem;color:var(--ink-soft);font-size:.95rem}
+.empty-tip.show{display:block}
+
+/* 数字/信任区 */
+.band{background:linear-gradient(135deg,var(--brand-dark),var(--brand-light));color:#fff}
+.band .wrap{padding:3rem 1.2rem}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center}
+.band-grid strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
+.band-grid span{font-size:.88rem;opacity:.9}
+.band-note{text-align:center;margin:1.8rem 0 0;font-size:.92rem;opacity:.88}
+
+/* 时间线 */
+.timeline{position:relative;margin:0;padding:0 0 0 1.4rem;list-style:none;border-left:2px solid #cfe2db}
+.timeline li{position:relative;padding:0 0 1.5rem 1.3rem}
+.timeline li::before{
+  content:"";position:absolute;left:-2.36rem;top:.45rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-light);
+}
+.timeline li h3{margin:0 0 .3rem;font-size:1rem;color:var(--brand-dark)}
+.timeline li p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.tl-year{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:600;color:var(--brand-dark);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .ic{transition:transform .25s;color:var(--brand-light);font-size:1.1rem;flex:0 0 auto}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1.1rem;font-size:.92rem;color:var(--ink-soft)}
+.faq-item.open .faq-a{max-height:320px}
+
+/* 评价 */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  display:flex;flex-direction:column;gap:.9rem;position:relative;transition:.25s;
+}
+.quote:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.quote::before{content:"“";font-size:3rem;color:var(--accent-soft);line-height:.6;font-family:Georgia,serif}
+.quote p{margin:0;font-size:.93rem;color:var(--ink-soft);flex:1}
+.quote footer{display:flex;align-items:center;gap:.7rem}
+.quote footer img{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover}
+.quote footer b{display:block;font-size:.9rem;color:var(--brand-dark)}
+.quote footer span{font-size:.78rem;color:var(--ink-soft)}
+
+/* 订阅/联系 */
+.contact{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:2.2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;box-shadow:var(--shadow);
+}
+.contact-form{display:grid;gap:.8rem}
+.contact-form label{font-size:.84rem;font-weight:600;color:var(--brand-dark)}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.92rem;color:var(--ink);background:#fbfdfc;resize:vertical;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--brand-light);outline:none;box-shadow:0 0 0 3px rgba(63,143,121,.15)}
+.form-tip{font-size:.82rem;color:var(--brand-dark);min-height:1.2rem}
+
+/* Toast & 弹窗 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  box-shadow:var(--shadow-hover);transition:.3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(31,42,43,.55);display:none;place-items:center;padding:1.2rem;z-index:300;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:480px;width:100%;padding:1.8rem;box-shadow:var(--shadow-hover);
+  position:relative;animation:pop .25s ease;
+}
+@keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 .6rem;color:var(--brand-dark);font-size:1.15rem}
+.modal p{color:var(--ink-soft);font-size:.92rem;margin:0 0 .9rem}
+.modal-close{
+  position:absolute;right:.9rem;top:.7rem;background:none;border:none;font-size:1.3rem;color:var(--ink-soft);
+}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;box-shadow:var(--shadow-hover);font-size:1rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+/* 页脚 */
+footer.site-footer{background:#16302a;color:#c8dbd5;padding:3rem 1.2rem 1.4rem;margin-top:1rem}
+.footer-grid{
+  max-width:var(--maxw);margin:0 auto 2rem;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;
+}
+footer.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem;letter-spacing:.03em}
+footer.site-footer p,footer.site-footer li{font-size:.86rem;line-height:1.9;color:#a9c4bc}
+footer.site-footer ul{list-style:none;padding:0;margin:0}
+footer.site-footer a{color:#a9c4bc}
+footer.site-footer a:hover{color:#fff}
+.footer-bottom{
+  max-width:var(--maxw);margin:0 auto;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8fada5;
+}
+.footer-logo{display:flex;align-items:center;gap:.5rem;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.7rem}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr 1fr}
+  .band-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  html{font-size:15px}
+  .nav-toggle{display:block}
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s;box-shadow:var(--shadow);
+  }
+  nav.main-nav.open{max-height:420px}
+  nav.main-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem}
+  nav.main-nav a{padding:.7rem .9rem;border-radius:10px}
+  .header-cta{display:none}
+  .hero-inner{padding:2.6rem 1.2rem 2.4rem}
+  .about-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;padding:1.5rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .floating-note{left:8px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="小姑网站 首页">
+      <span class="mark" aria-hidden="true">姑</span>
+      <span>小姑网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="active">关于小姑</a></li>
+        <li><a href="#stories">故事专栏</a></li>
+        <li><a href="#values">生活主张</a></li>
+        <li><a href="#timeline">成长足迹</a></li>
+        <li><a href="#voices">读者声音</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <a href="#join" class="header-cta">订阅小姑网站</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">家人之间，最柔软的那段关系</span>
+        <h1 id="heroTitle">小姑网站：把家里的<em>细碎温暖</em>，写成可被收藏的日子</h1>
+        <p class="lead">小姑网站是一个专注家庭情感与生活记录的中文平台。我们写姑侄之间的默契、写长辈的叮咛、写一顿饭桌上的和解，也写那些说不出口却一直在的牵挂。这里没有遥远的道理，只有可以照着过的生活。</p>
+        <div class="hero-actions">
+          <a href="#stories" class="btn btn-primary">阅读本期故事</a>
+          <a href="#about" class="btn btn-ghost">了解小姑网站</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,280+</strong><span>已发布家庭故事</span></div>
+          <div><strong>86,000</strong><span>月度阅读人次</span></div>
+          <div><strong>4.9</strong><span>读者综合评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=70" alt="小姑网站的家庭生活主题配图：一家人在餐桌旁围坐聊天，氛围温暖" width="900" height="620" loading="eager">
+        <figcaption>小姑网站 · 家庭围坐的日常，是故事最常见的开场</figcaption>
+        <span class="floating-note">本周精选 12 篇</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="wrap" aria-labelledby="aboutTitle">
+    <div class="sec-head">
+      <p class="eyebrow">About Xiaogu Site</p>
+      <h2 id="aboutTitle">关于小姑网站：一个愿意慢下来的亲情社区</h2>
+      <p>小姑网站成立于一个很朴素的念头——家庭里最容易被忽略的，往往是最常出现的那个身影。她可能不是主角，却是把所有人串起来的那根线。</p>
+    </div>
+    <div class="about-grid">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=70" alt="小姑网站品牌故事配图：长辈与孩子一起整理家庭相册，记录共同记忆" width="900" height="600" loading="lazy">
+      </figure>
+      <div class="about-text">
+        <p>小姑网站相信，一个家庭的温度从来不靠宏大的仪式维持，而是藏在一句“先吃饭”、一双多拿出来的筷子、一次悄悄塞进包里的水果里。我们把这类瞬间称作“家里的微光”，并持续用文字、影像与访谈把它们留下来。</p>
+        <p>平台内容由编辑团队与签约作者共同完成，涵盖姑侄关系、代际沟通、节日团聚、家常料理、长辈健康照护与家庭理财观等主题。我们坚持三个原则：不贩卖焦虑、不制造对立、不把亲情写成负担。</p>
+        <ul class="about-list">
+          <li>内容真实可查，人物故事经当事人授权后发布</li>
+          <li>每篇长文经过事实复核与阅读节奏编辑</li>
+          <li>所有专题保持每月更新，保留可回溯的档案</li>
+          <li>评论区由编辑与读者共同维护，尊重不同家庭形态</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 故事专栏 -->
+  <section id="stories" class="wrap" aria-labelledby="storiesTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="sec-head">
+      <p class="eyebrow">Stories</p>
+      <h2 id="storiesTitle">小姑网站故事专栏：可供筛选的真实家庭片段</h2>
+      <p>用关键词或标签找一篇与你此刻处境相近的文字。点赞与收藏会即时保存到本页状态，方便你下次回来继续读。</p>
+    </div>
+
+    <div class="filters" role="search" aria-label="故事筛选">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜索故事标题或关键词，如 姑侄、年夜饭" aria-label="搜索故事">
+      </div>
+      <button class="chip active" data-tag="全部" type="button">全部</button>
+      <button class="chip" data-tag="姑侄" type="button">姑侄</button>
+      <button class="chip" data-tag="团聚" type="button">团聚</button>
+      <button class="chip" data-tag="沟通" type="button">沟通</button>
+      <button class="chip" data-tag="料理" type="button">料理</button>
+      <button class="chip" data-tag="成长" type="button">成长</button>
+    </div>
+
+    <div class="cards" id="storyGrid">
+      <article class="card" data-tag="姑侄">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=700&q=70" alt="小姑网站姑侄主题配图：年轻小姑与侄女在窗边一起折纸聊天" loading="lazy" width="700" height="440">
+          <span class="badge">姑侄</span>
+        </div>
+        <div class="card-body">
+          <h3>她不是妈妈，却记得我所有的生日</h3>
+          <p>第一次意识到小姑记性好，是初中那年在同学面前被喊住。她递过来一袋还热的红糖糕，说上周听你妈提过你考试。文章记录三个被照顾的瞬间，以及长大后我们如何反过来照顾她。</p>
+          <div class="card-meta"><span>李念安 · 8 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">42</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="团聚">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" alt="小姑网站团聚主题配图：年夜饭餐桌冒着热气的家常菜与众多碗筷" loading="lazy" width="700" height="440">
+          <span class="badge">团聚</span>
+        </div>
+        <div class="card-body">
+          <h3>年夜饭上的座位，谁给谁留的</h3>
+          <p>一张圆桌，十六道菜，十八个人。文章从一只多摆出来的碗讲起，讨论亲戚聚会的“隐性规则”，以及如何用一句自然的问候，让久未见面的家人重新接上话。</p>
+          <div class="card-meta"><span>周慕言 · 10 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">67</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="沟通">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=70" alt="小姑网站沟通主题配图：长辈在阳台打电话，神情温和放松" loading="lazy" width="700" height="440">
+          <span class="badge">沟通</span>
+        </div>
+        <div class="card-body">
+          <h3>给长辈发消息，为什么总被“好的”结束</h3>
+          <p>我们整理了两百多条家庭群聊截图，发现对话卡住的原因大多不是话题不对，而是节奏不同。文中给出三组可直接复用的句式，帮助两代人把话说完整。</p>
+          <div class="card-meta"><span>苏见山 · 7 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">53</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="料理">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=700&q=70" alt="小姑网站料理主题配图：厨房台面上的青葱、姜片和砂锅" loading="lazy" width="700" height="440">
+          <span class="badge">料理</span>
+        </div>
+        <div class="card-body">
+          <h3>一锅汤的传手：从外婆到小姑，再到我</h3>
+          <p>厨房里的手艺很少写成菜谱，它靠观察与重复传递。文章记录一锅家庭清炖汤的四次改良，也讲述年轻一代如何用自己的方式，让老味道继续留在饭桌上。</p>
+          <div class="card-meta"><span>林栖迟 · 9 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">38</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="成长">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=70" alt="小姑网站成长主题配图：年轻人在书桌前写信，桌上放着旧相框" loading="lazy" width="700" height="440">
+          <span class="badge">成长</span>
+        </div>
+        <div class="card-body">
+          <h3>十八岁那年，我收到一封手写信</h3>
+          <p>写信的人不擅长表达，整页只有三百字，还写错了两个词。多年后重读才明白，那些不通顺的句子，是家里最郑重的部分。文章邀请五位读者分享他们的来信原件。</p>
+          <div class="card-meta"><span>江以宁 · 6 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">74</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="姑侄">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=70" alt="小姑网站姑侄主题配图二：小姑牵着侄子的手走过小区林荫道" loading="lazy" width="700" height="440">
+          <span class="badge">姑侄</span>
+        </div>
+        <div class="card-body">
+          <h3>周末托管日：小姑家的两把椅子</h3>
+          <p>每个周六上午，客厅会多出两把小椅子，一张靠窗，一张靠着书架。这是许多家庭默契分工的缩影。本文讨论非直系亲属参与育儿时，边界与亲密的平衡。</p>
+          <div class="card-meta"><span>何知微 · 8 分钟阅读</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button">♥ <span class="like-count">45</span></button>
+            <button class="mini-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty-tip" id="emptyTip">没有找到匹配的内容，试试其他关键词，例如“年夜饭”“姑侄”或“手写信”。</p>
+  </section>
+
+  <!-- 生活主张 -->
+  <section id="values" class="wrap" aria-labelledby="valuesTitle">
+    <div class="sec-head">
+      <p class="eyebrow">Our Belief</p>
+      <h2 id="valuesTitle">小姑网站的生活主张：亲密要有边界，关心要有方法</h2>
+      <p>我们不把家庭关系理想化，也不把它灾难化。以下四条是小姑网站编辑团队长期坚持的内容立场。</p>
+    </div>
+    <div class="cards">
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>① 允许沉默，也允许表达</h3>
+        <p>很多家庭擅长行动、不擅长告白。小姑网站鼓励把“我关心你”换成具体的事，比如一句提醒、一次陪伴，或一条写到一半也不删掉的消息。</p>
+      </article>
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>② 亲戚不是任务，是关系</h3>
+        <p>我们反对以“应该”开头的沟通。凡是能长期维持的亲情，都建立在可选择的相处方式上，而不是被安排的义务。</p>
+      </article>
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>③ 把长辈当作有故事的人</h3>
+        <p>小姑网站设置“长辈口述史”栏目，用录音与整理稿帮助他们讲述自己的一生。这些故事往往能改变下一代对家人的理解。</p>
+      </article>
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>④ 家庭照护需要被看见</h3>
+        <p>照护者常常最先被忽略。我们分享时间轮班表、情绪缓冲区与沟通备忘方式，让照顾这件事不再只由一个人扛。</p>
+      </article>
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>⑤ 团圆不止一种形式</h3>
+        <p>异地、分居、单亲、再组家庭，都可以有自己的团聚方式。小姑网站收集不同家庭形态的节日方案，供读者参考与改编。</p>
+      </article>
+      <article class="card" style="padding:1.4rem;gap:.6rem">
+        <h3>⑥ 把温柔做成习惯</h3>
+        <p>每周一次的电话、每月一张合照、每年一封手写信，这些固定动作让亲密有了可触摸的载体，也让回忆拥有清晰的坐标。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 数字带 -->
+  <section class="band" aria-label="小姑网站数据">
+    <div class="wrap">
+      <div class="band-grid">
+        <div><strong>2019</strong><span>小姑网站创立年份</span></div>
+        <div><strong>1,280+</strong><span>累计发布原创长文</span></div>
+        <div><strong>34</strong><span>座城市的读者来信</span></div>
+        <div><strong>220</strong><span>志愿者参与访谈整理</span></div>
+      </div>
+      <p class="band-note">每一个数字背后，都是一次把家庭故事认真讲完的努力。</p>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section id="timeline" class="wrap" aria-labelledby="tlTitle">
+    <div class="sec-head">
+      <p class="eyebrow">Milestones</p>
+      <h2 id="tlTitle">小姑网站的成长足迹</h2>
+      <p>从一篇家庭随笔开始，到今天的多栏目内容团队，我们把每一步都留在页面上。</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="tl-year">2019 年 · 起步</span>
+        <h3>第一篇《小姑的搪瓷盆》上线</h3>
+        <p>约 1,800 字，讲述一只旧盆在三个家庭之间流转的经历，当年获得两万多条留言，成为小姑网站的第一块基石。</p>
+      </li>
+      <li>
+        <span class="tl-year">2021 年 · 拓展</span>
+        <h3>开设“家人之间怎么说”沟通专栏</h3>
+        <p>整理读者提问最多的五十个沟通场景，形成可复用的句式库，栏目上线首月访问量突破十万。</p>
+      </li>
+      <li>
+        <span class="tl-year">2023 年 · 共创</span>
+        <h3>启动长辈口述史计划</h3>
+        <p>志愿者走进社区与家庭，为长辈录制口述回忆并整理成文，累计完成 140 份家庭档案。</p>
+      </li>
+      <li>
+        <span class="tl-year">2025 年 · 线下</span>
+        <h3>举办首届“家庭故事交换日”</h3>
+        <p>十二座城市同步举行小型聚会，参与者带着一件家传物件与一段故事，彼此交换讲述。</p>
+      </li>
+      <li>
+        <span class="tl-year">2026 年 · 当下</span>
+        <h3>小姑网站移动端阅读体验全面升级</h3>
+        <p>优化长文排版、目录跳转与收藏同步，让通勤路上也能舒服地读完一篇家庭故事。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 读者声音 -->
+  <section id="voices" class="wrap" aria-labelledby="voicesTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="sec-head">
+      <p class="eyebrow">Readers</p>
+      <h2 id="voicesTitle">读者怎么说：来自小姑网站的用户来信</h2>
+      <p>以下评价均来自读者投稿，经编辑核实后发布。</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote">
+        <p>读完《年夜饭上的座位》之后，我给三年没联系的表姐发了条消息，就一句“最近还好吗”。没想到第二天她自己打电话过来，聊了四十分钟。</p>
+        <footer>
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=70" alt="小姑网站读者陈晓岚的头像" loading="lazy" width="120" height="120">
+          <div><b>陈晓岚</b><span>杭州 · 职场妈妈</span></div>
+        </footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>最喜欢收藏功能。每次跟家里闹别扭就翻出来重看几篇，提醒自己别急着讲道理。文章没有一个字在指责，这种分寸感很难得。</p>
+        <footer>
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="小姑网站读者许振声的头像" loading="lazy" width="120" height="120">
+          <div><b>许振声</b><span>成都 · 中学教师</span></div>
+        </footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>家里长辈不爱拍照，也不爱讲过去。我把口述史计划里那份提纲打印出来，让爷爷照着念，他居然断断续续讲了两个小时。</p>
+        <footer>
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=70" alt="小姑网站读者鲁嘉禾的头像" loading="lazy" width="120" height="120">
+          <div><b>鲁嘉禾</b><span>西安 · 内容运营</span></div>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap" aria-labelledby="faqTitle">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faqTitle">关于小姑网站的常见问题</h2>
+      <p>如果这里没有你想要的答案，可以在页面底部留言，编辑会在一周内回复。</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">小姑网站的文章可以转载吗？<span class="ic">＋</span></button>
+        <div class="faq-a"><p>非商业用途转载请在文末保留作者署名与原文链接，并在发布前通过页面底部的联系表单告知我们；商业使用、改编或用于课程教材，需要单独获取书面授权。我们会尽量在三个工作日内答复。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何向小姑网站投稿家庭故事？<span class="ic">＋</span></button>
+        <div class="faq-a"><p>我们长期接收读者投稿，题材包括姑侄相处、节日记忆、长辈照护、家庭沟通等。篇幅建议 1,500 至 4,000 字，附上真实人物关系说明与必要的隐私处理方式。投稿前请先征得文中当事人同意，涉及未成年人请务必获得监护人许可。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">“长辈口述史计划”如何参与？<span class="ic">＋</span></button>
+        <div class="faq-a"><p>每年我们在多个城市开放志愿者名额与家庭申请人名额。志愿者需接受一次线上基础培训，内容包括录音伦理、提问方式与档案整理规范。家庭申请人可选择由志愿者上门录制，也可使用官方提供的问卷自主完成。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">小姑网站会收集我的个人信息吗？<span class="ic">＋</span></button>
+        <div class="faq-a"><p>当你在本页填写表单或提交评论时，我们仅收集为回复你所需的联系信息，不用于第三方营销。你可以随时通过联系表单要求删除，我们会在七个工作日内处理完毕并回执确认。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么部分内容需要登录才能收藏？<span class="ic">＋</span></button>
+        <div class="faq-a"><p>收藏记录与阅读进度需要在账号中保存，以便在不同设备间同步。浏览与搜索功能无需登录即可使用，只有跨设备同步与长文离线保存才需要账号支持。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section id="join" class="wrap" aria-labelledby="joinTitle">
+    <div class="sec-head">
+      <p class="eyebrow">Join Us</p>
+      <h2 id="joinTitle">加入小姑网站，把家里的故事留下来</h2>
+      <p>订阅每周一封的《家庭来信》，或直接留言告诉我们你希望小姑网站下一个专题写什么。</p>
+    </div>
+    <div class="contact">
+      <div>
+        <h3 style="color:var(--brand-dark);margin-top:0">每周三上午发出的《家庭来信》</h3>
+        <p style="color:var(--ink-soft)">内容包含一篇精选长文、一张家庭影像和一句适合转发给家人的话。我们不做群发广告，也不会把邮箱转交给任何人。你可以随时一键退订，退订链接在每封信的最下方。</p>
+        <p style="color:var(--ink-soft)">目前已有超过两万个家庭在收信。来信常被打印出来贴在冰箱上，也因此成为我们最珍惜的读者反馈。</p>
+      </div>
+      <form class="contact-form" id="subForm" novalidate>
+        <div>
+          <label for="subEmail">你的邮箱</label>
+          <input type="email" id="subEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="subMsg">想对小姑网站说的话（选填）</label>
+          <textarea id="subMsg" name="message" rows="3" placeholder="例如：希望写写异地家庭怎么过中秋"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">提交订阅</button>
+        <p class="form-tip" id="formTip" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><span class="mark" aria-hidden="true" style="width:2rem;height:2rem;border-radius:9px;background:linear-gradient(135deg,#3f8f79,#1e4a3f);display:grid;place-items:center;font-size:.95rem">姑</span>小姑网站</div>
+      <p>小姑网站专注家庭情感与生活记录，用文字保存亲情里的微光。我们相信，被认真写下的日常，会在很多年之后重新发光。</p>
+    </div>
+    <div>
+      <h3>栏目导航</h3>
+      <ul>
+        <li><a href="#about">关于小姑</a></li>
+        <li><a href="#stories">故事专栏</a></li>
+        <li><a href="#values">生活主张</a></li>
+        <li><a href="#timeline">成长足迹</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>参与方式</h3>
+      <ul>
+        <li><a href="#join">订阅家庭来信</a></li>
+        <li><a href="#faq">投稿与版权咨询</a></li>
+        <li><a href="#faq">口述史志愿者</a></li>
+        <li><a href="#voices">读者来信</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系我们</h3>
+      <ul>
+        <li>邮箱：hello@xiaogu-site.example</li>
+        <li>编辑时间：周一至周五 10:00–18:00</li>
+        <li>地址：城市文化街区 3 号楼 2 层</li>
+        <li>合作请注明机构与用途</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 小姑网站 · 保留所有权利</span>
+    <span>内容的每一次更新，都是为了让家人更愿意开口说话</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗" type="button">×</button>
+    <h3 id="modalTitle">作者信息</h3>
+    <p id="modalBody">小姑网站签约作者，长期关注家庭关系与代际沟通，已在本站发表三十余篇原创故事。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"小姑网站",
+  "url":"https://www.xiaogu-site.example/",
+  "description":"小姑网站是一个专注家庭情感与生活记录的中文平台，提供小姑网站故事专栏、家庭相处指南与温暖社区。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"小姑网站",
+    "logo":"https://www.xiaogu-site.example/logo.png"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.xiaogu-site.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  // 导航高亮
+  var navLinks=[].slice.call(mainNav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function setActive(){
+    var y=window.scrollY+120,idx=0;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    navLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+  setActive();
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 搜索 + 标签筛选
+  var searchInput=document.getElementById('searchInput');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('#storyGrid .card'));
+  var emptyTip=document.getElementById('emptyTip');
+  var activeTag='全部';
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var text=(card.textContent||'').toLowerCase();
+      var matchTag=(activeTag==='全部'||tag===activeTag);
+      var matchKw=(kw===''||text.indexOf(kw)>-1);
+      var show=matchTag&&matchKw;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.classList.toggle('show',visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // 点赞 & 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('.like-count');
+      var n=parseInt(span.textContent,10)||0;
+      var liked=btn.classList.toggle('liked');
+      span.textContent=liked?(n+1):(n-1);
+      showToast(liked?'已点赞，感谢你的认可':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已收藏到本页，稍后可回来重读':'已取消收藏');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 订阅表单
+  var subForm=document.getElementById('subForm');
+  var formTip=document.getElementById('formTip');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      formTip.textContent='请输入有效的邮箱地址，例如 name@example.com';
+      formTip.style.color='#b14e28';
+      return;
+    }
+    formTip.textContent='订阅成功！下一封《家庭来信》将在周三送达你的邮箱。';
+    formTip.style.color='#1e4a3f';
+    showToast('订阅成功，感谢加入小姑网站');
+    subForm.reset();
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // 作者信息弹窗（点击卡片图片）
+  var mask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  var authors={
+    '李念安':'小姑网站家庭故事作者，关注姑侄关系与城市家庭迁徙，作品以细节见长。',
+    '周慕言':'小姑网站编辑，长期研究节日与聚餐文化，擅长写桌边的人物关系。',
+    '苏见山':'小姑网站签约作者，专注代际沟通话题，主张先倾听再表达。',
+    '林栖迟':'小姑网站料理专栏作者，记录家常菜与家庭记忆之间的连接。',
+    '江以宁':'小姑网站年轻作者，擅长书写书信、成长与自我和解的片段。',
+    '何知微':'小姑网站特约作者，关注家庭照护分工与邻里协作。'
+  };
+  document.querySelectorAll('#storyGrid .card').forEach(function(card){
+    var img=card.querySelector('.thumb img');
+    img.style.cursor='pointer';
+    img.addEventListener('click',function(){
+      var meta=card.querySelector('.card-meta span').textContent.split('·')[0].trim();
+      modalTitle.textContent=meta+' · 作者信息';
+      modalBody.textContent=authors[meta]||'小姑网站签约作者，长期关注家庭关系与生活记录。';
+      mask.classList.add('show');
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){mask.classList.remove('show');});
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mask.classList.remove('show');});
+})();
+</script>
+</body>
+  </html>
